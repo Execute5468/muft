@@ -18,7 +18,7 @@ public abstract class ConfigSlider extends ConfigWidget {
     protected double sliderValue;
     boolean isDraggingSlider;
 
-    public ConfigSlider(int x, int y) { super(x, y); }
+    public ConfigSlider(int accentColor, int x, int y) { super(accentColor, x, y); }
 
     protected final @Override void onPress() {}
 
@@ -44,7 +44,7 @@ public abstract class ConfigSlider extends ConfigWidget {
         int sliderMinY = minY + ((height - SLIDER_HEIGHT + 1) >> 1);
         int sliderMaxY = sliderMinY + SLIDER_HEIGHT;
 
-        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, getSliderColor());
+        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, accentColor    );
 
         int sliderHandleX = sliderMinX + (int) (sliderValue * (double) (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH));
         int sliderHandleY = minY + ((height - SLIDER_HANDLE_HEIGHT + 1) >> 1);
@@ -59,11 +59,8 @@ public abstract class ConfigSlider extends ConfigWidget {
         renderValue(context, minY, maxX - SLIDER_SPACE, height);
     }
 
-    protected abstract int getSliderColor();
     protected abstract void renderValue(GuiGraphics context, int minY, int maxX, int height);
-
     protected abstract Component getTitle();
-
     public @Override void onClick(double mouseX, double mouseY) {
         if (isInSliderSpace(mouseX)) setValueFromMouse(mouseX);
     }
@@ -83,7 +80,6 @@ public abstract class ConfigSlider extends ConfigWidget {
             isDraggingSlider = false;
         }
     }
-
     private void setValueFromMouse(double mouseX) {
         double handleOffsetX = getX() + width - MARGIN - SLIDER_WIDTH + SLIDER_HANDLE_HALF_WIDTH;
         setSliderValue((mouseX - handleOffsetX) / (double) (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH));
@@ -96,5 +92,6 @@ public abstract class ConfigSlider extends ConfigWidget {
 
     protected abstract void applyValue();
 
+    protected @Override boolean isInUse() { return isDraggingSlider; }
     private boolean isInSliderSpace(double mouseX) { return mouseX >= getX() + width - SLIDER_SPACE; }
 }

@@ -20,8 +20,11 @@ public abstract class ConfigWidget extends AbstractWidget {
     static final int BG_COLOR = 0x3F000000;
     static final int HOVERED_COLOR = 0x3FFFFFFF;
 
-    public ConfigWidget(int x, int y) {
+    protected final int accentColor;
+
+    public ConfigWidget(int accentColor, int x, int y) {
         super(x, y, WIDTH, HEIGHT, CommonComponents.EMPTY);
+        this.accentColor = accentColor;
     }
 
     protected abstract void onPress();
@@ -40,7 +43,8 @@ public abstract class ConfigWidget extends AbstractWidget {
     public @Override void onClick(double mouseX, double mouseY) { onPress(); }
 
     protected @Override void renderWidget(GuiGraphics context, int mouseX, int mouseY, float partialTick) {
-        int color = isHovered ? HOVERED_COLOR : BG_COLOR;
+        boolean inUse = isHovered || isInUse();
+        int color = inUse ? HOVERED_COLOR : BG_COLOR;
 
         int minX = getX();
         int minY = getY();
@@ -50,8 +54,12 @@ public abstract class ConfigWidget extends AbstractWidget {
         context.fill(minX, minY, maxX, maxY, color);
         render(context, minX, minY, maxX, maxY);
 
-        if (isHovered) context.renderTooltip(TEXT_RENDERER, getTooltipData(), mouseX, mouseY);
+        if (inUse) {
+            context.fill(minX, minY, minX + 2, maxY, accentColor);
+            context.renderTooltip(TEXT_RENDERER, getTooltipData(), mouseX, mouseY);
+        }
     }
 
+    protected boolean isInUse() { return false; }
     protected @Override void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {}
 }

@@ -43,7 +43,7 @@ public class IntOption extends ConfigOption {
     private void applySelectedName() { selectedName = Component.translatable(selectedNameTemplate, value); }
 
     public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
-        return new ConfigSlider(x, y) {
+        return new ConfigSlider(accentColor, x, y) {
             {
                 double sliderStep = (double) (value - minValue) / (maxValue - minValue);
                 setSliderValue(sliderStep);
@@ -56,7 +56,6 @@ public class IntOption extends ConfigOption {
             }
 
             protected @Override Component getTitle() { return title(); }
-            protected @Override int getSliderColor() { return accentColor; }
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(value); }
 
             protected @Override void renderValue(GuiGraphics context, int minY, int maxX, int height) {

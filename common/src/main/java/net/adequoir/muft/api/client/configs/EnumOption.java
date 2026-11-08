@@ -36,7 +36,7 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
     }
 
     public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
-        return new ConfigWidget(x, y) {
+        return new ConfigWidget(accentColor, x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(selected); }
             protected @Override void onPress() {
                 int nextOrd = (selected.ordinal() + 1) % values.size();

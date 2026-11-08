@@ -21,7 +21,7 @@ public final class BoolOption extends ConfigOption {
     private boolean value;
 
     public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
-        return new ConfigWidget(x, y) {
+        return new ConfigWidget(accentColor, x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(value); }
             protected @Override void onPress() { value = !value; }
 
