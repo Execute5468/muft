@@ -1,60 +1,64 @@
 package net.adequoir.muft.api.client.configs;
 
 import net.adequoir.muft.Muft;
+import net.adequoir.muft.api.client.gui.ConfigElement;
+import net.adequoir.muft.api.client.gui.ConfigFactory;
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.adequoir.muft.api.loader.LoaderUtil;
 import net.adequoir.muft.api.loader.ModMetadata;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public final class ConfigLayout {
     private static final StackWalker STACK_WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final Component GENERAL_TEXT = Component.translatable("options.muft.category.general");
     private static final Class<?> OPTIONS_CLASS = ConfigOption.class;
     private static final int DEFAULT_ACCENT_COLOR = 0xFF52A535;
 
     private final ModMetadata metadata;
     private final Class<?> clazz;
-    private final int accentColor;
+    private final RenderColor color;
     private final @Nullable ResourceLocation icon;
-    private @Nullable List<ConfigOption> options;
+    private @Nullable List<ConfigFactory> options;
 
     public ConfigLayout(String modId) {
         this(STACK_WALKER.getCallerClass(), modId, DEFAULT_ACCENT_COLOR, false);
     }
-    public ConfigLayout(String modId, int accentColor) {
-        this(STACK_WALKER.getCallerClass(), modId, accentColor, false);
+    public ConfigLayout(String modId, int color) {
+        this(STACK_WALKER.getCallerClass(), modId, color, false);
     }
     public ConfigLayout(String modId, boolean icon) {
         this(STACK_WALKER.getCallerClass(), modId, DEFAULT_ACCENT_COLOR, icon);
     }
-    public ConfigLayout(String modId, int accentColor, boolean icon) {
-        this(STACK_WALKER.getCallerClass(), modId, accentColor, icon);
+    public ConfigLayout(String modId, int color, boolean icon) {
+        this(STACK_WALKER.getCallerClass(), modId, color, icon);
     }
 
-    private ConfigLayout(Class<?> callerClass, String modId, int accentColor, boolean hasIcon) {
+    private ConfigLayout(Class<?> callerClass, String modId, int color, boolean hasIcon) {
         this.metadata = LoaderUtil.metadataOrThrow(modId);
         this.clazz = callerClass;
-        this.accentColor = accentColor;
+        this.color = new RenderColor(color);
         this.icon = hasIcon ? ResourceLocation.fromNamespaceAndPath(modId, "config/icon") : null;
     }
 
     public ModMetadata metadata() { return this.metadata; }
-    public int accentColor() { return this.accentColor; }
+    public RenderColor color() { return this.color; }
     public @Nullable ResourceLocation icon() { return this.icon; }
-    public List<ConfigOption> options() { return getOrCreateOptions(); }
+    public List<ConfigFactory> options() { return getOrCreateOptions(); }
 
-    private List<ConfigOption> getOrCreateOptions() {
-        if (options == null) options = getOptions(clazz);
+    private List<ConfigFactory> getOrCreateOptions() {
+        if (options == null) options = computeOptions(metadata, clazz);
         return options;
     }
 
-    private static List<ConfigOption> getOptions(Class<?> clazz) {
-        Muft.LOGGER.info("Fetching Config fields from class {}", clazz);
-        var options = new ArrayList<ConfigOption>();
+    private static List<ConfigFactory> computeOptions(ModMetadata metadata, Class<?> clazz) {
+        Muft.LOGGER.info("Initializing config elements for class {}", clazz.getSimpleName());
+        var optionsMap = new LinkedHashMap<String, ArrayList<ConfigOption>>();
 
         var fields = clazz.getDeclaredFields();
         for (var field: fields) {
@@ -62,12 +66,28 @@ public final class ConfigLayout {
             var isConstant = Modifier.isPublic(modifiers)
                     && Modifier.isStatic(modifiers)
                     && Modifier.isFinal(modifiers);
-            if (!isConstant) continue;
-            if (!OPTIONS_CLASS.isAssignableFrom(field.getType())) continue;
-            ConfigOption option = getField(field);
-            options.add(option);
+            if (!isConstant || !OPTIONS_CLASS.isAssignableFrom(field.getType())) continue;
+            var optionAnnot = field.getAnnotation(Category.class);
+            var category = optionAnnot != null ? optionAnnot.value() : "general";
+            var list = optionsMap.computeIfAbsent(category, c -> new ArrayList<>());
+            list.add(getField(field));
         }
-        return List.copyOf(options);
+
+        var flatList = new ArrayList<ConfigFactory>();
+        for (var entry: optionsMap.entrySet()) flattenEntry(metadata, flatList, entry);
+        return List.copyOf(flatList);
+    }
+
+    private static void flattenEntry(ModMetadata metadata, ArrayList<ConfigFactory> flatList, Map.Entry<String, ArrayList<ConfigOption>> entry) {
+        var category = entry.getKey();
+        var options = entry.getValue();
+        if (options.isEmpty()) return;
+
+        var text = !category.equals("general")
+                ? Component.translatable("options." + metadata.id() + ".category." + category)
+                : GENERAL_TEXT;
+        flatList.add((color, x, y) -> new ConfigElement(text, color, x, y));
+        flatList.addAll(options);
     }
 
     @SuppressWarnings("unchecked")

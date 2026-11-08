@@ -1,5 +1,6 @@
 package net.adequoir.muft.api.client.gui;
 
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,11 +21,11 @@ public abstract class ConfigWidget extends AbstractWidget {
     static final int BG_COLOR = 0x3F000000;
     static final int HOVERED_COLOR = 0x3FFFFFFF;
 
-    protected final int accentColor;
+    protected final RenderColor color;
 
-    public ConfigWidget(int accentColor, int x, int y) {
+    public ConfigWidget(RenderColor color, int x, int y) {
         super(x, y, WIDTH, HEIGHT, CommonComponents.EMPTY);
-        this.accentColor = accentColor;
+        this.color = color;
     }
 
     protected abstract void onPress();
@@ -55,7 +56,7 @@ public abstract class ConfigWidget extends AbstractWidget {
         render(context, minX, minY, maxX, maxY);
 
         if (inUse) {
-            context.fill(minX, minY, minX + 2, maxY, accentColor);
+            context.fill(minX, minY, minX + 2, maxY, this.color.value());
             context.renderTooltip(TEXT_RENDERER, getTooltipData(), mouseX, mouseY);
         }
     }

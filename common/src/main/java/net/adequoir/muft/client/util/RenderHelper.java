@@ -1,6 +1,8 @@
 package net.adequoir.muft.client.util;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.adequoir.muft.util.ItemEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

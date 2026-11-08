@@ -3,6 +3,7 @@ package net.adequoir.muft.api.client.configs;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import net.adequoir.muft.api.client.gui.ConfigWidget;
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -35,8 +36,8 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
         tooltipFunc = tooltipOf(id, valueBased);
     }
 
-    public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
-        return new ConfigWidget(accentColor, x, y) {
+    public @Override ConfigWidget create(RenderColor color, int x, int y) {
+        return new ConfigWidget(color, x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(selected); }
             protected @Override void onPress() {
                 int nextOrd = (selected.ordinal() + 1) % values.size();

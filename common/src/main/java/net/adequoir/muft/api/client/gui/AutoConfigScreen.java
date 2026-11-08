@@ -62,9 +62,9 @@ public final class AutoConfigScreen extends Screen {
 
         var y = HEADER_Y_SPACE;
         for (int i = 0; i < configCount; i++) {
-            var widget = options.get(i).createWidget(layout.accentColor(), xOffset, y);
+            var widget = options.get(i).create(layout.color(), xOffset, y);
             addRenderableWidget(widget);
-            y += ConfigWidget.HEIGHT;
+            y += widget.getHeight();
         }
     }
 
@@ -96,8 +96,8 @@ public final class AutoConfigScreen extends Screen {
 
         int renderY = minY + lineSpacing;
 
-        ctx.drawString(TEXT_RENDERER, layout.metadata().name(), renderX, renderY, layout.accentColor());
-        ctx.drawString(TEXT_RENDERER, layout.metadata().version(), renderX, renderY + lineHeight + midLineSpacing, layout.accentColor());
+        ctx.drawString(TEXT_RENDERER, layout.metadata().name(), renderX, renderY, layout.color().value());
+        ctx.drawString(TEXT_RENDERER, layout.metadata().version(), renderX, renderY + lineHeight + midLineSpacing, layout.color().value());
     }
 
     public @Override void onClose() { if (minecraft != null) minecraft.setScreen(parent); }

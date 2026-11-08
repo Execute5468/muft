@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import net.adequoir.muft.api.client.gui.ConfigSlider;
 import net.adequoir.muft.api.client.gui.ConfigWidget;
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -42,8 +43,8 @@ public class IntOption extends ConfigOption {
 
     private void applySelectedName() { selectedName = Component.translatable(selectedNameTemplate, value); }
 
-    public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
-        return new ConfigSlider(accentColor, x, y) {
+    public @Override ConfigWidget create(RenderColor color, int x, int y) {
+        return new ConfigSlider(color, x, y) {
             {
                 double sliderStep = (double) (value - minValue) / (maxValue - minValue);
                 setSliderValue(sliderStep);

@@ -10,6 +10,7 @@ public interface TestConfig {
     BoolOption SECOND = ofBool("but_now_im_free", false);
     BoolOption THIRD = ofBool("there_are_no_strings_on_me", false);
 
+    @Category("pocket_jukebox")
     EnumOption<PocketJukeboxManager.SongOrder> ORDER = ofEnum("song_order", PocketJukeboxManager.SongOrder.RANDOM, true);
 
     IntOption COOL_SLIDER = ofInt("cool_slider", 5, 0, 10, false);

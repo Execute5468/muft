@@ -1,5 +1,6 @@
 package net.adequoir.muft.api.client.gui;
 
+import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.sounds.SoundManager;
@@ -18,7 +19,7 @@ public abstract class ConfigSlider extends ConfigWidget {
     protected double sliderValue;
     boolean isDraggingSlider;
 
-    public ConfigSlider(int accentColor, int x, int y) { super(accentColor, x, y); }
+    public ConfigSlider(RenderColor color, int x, int y) { super(color, x, y); }
 
     protected final @Override void onPress() {}
 
@@ -44,7 +45,7 @@ public abstract class ConfigSlider extends ConfigWidget {
         int sliderMinY = minY + ((height - SLIDER_HEIGHT + 1) >> 1);
         int sliderMaxY = sliderMinY + SLIDER_HEIGHT;
 
-        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, accentColor    );
+        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, color.value());
 
         int sliderHandleX = sliderMinX + (int) (sliderValue * (double) (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH));
         int sliderHandleY = minY + ((height - SLIDER_HANDLE_HEIGHT + 1) >> 1);
