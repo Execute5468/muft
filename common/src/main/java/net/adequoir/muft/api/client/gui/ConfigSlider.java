@@ -8,7 +8,6 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 
 public abstract class ConfigSlider extends ConfigWidget {
-    private static final int SLIDER_COLOR = 0xFF52A535;
     private static final int SLIDER_WIDTH = 90;
     private static final int SLIDER_HEIGHT = 2;
     private static final int SLIDER_HANDLE_WIDTH = 4;
@@ -45,7 +44,7 @@ public abstract class ConfigSlider extends ConfigWidget {
         int sliderMinY = minY + ((height - SLIDER_HEIGHT + 1) >> 1);
         int sliderMaxY = sliderMinY + SLIDER_HEIGHT;
 
-        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, SLIDER_COLOR);
+        context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, getSliderColor());
 
         int sliderHandleX = sliderMinX + (int) (sliderValue * (double) (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH));
         int sliderHandleY = minY + ((height - SLIDER_HANDLE_HEIGHT + 1) >> 1);
@@ -60,6 +59,7 @@ public abstract class ConfigSlider extends ConfigWidget {
         renderValue(context, minY, maxX - SLIDER_SPACE, height);
     }
 
+    protected abstract int getSliderColor();
     protected abstract void renderValue(GuiGraphics context, int minY, int maxX, int height);
 
     protected abstract Component getTitle();

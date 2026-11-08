@@ -16,4 +16,10 @@ public abstract class LoaderUtil {
     public static boolean isClient() { return INSTANCE.isClientInstance(); }
     public static Platform platform() { return INSTANCE.getPlatform(); }
     public static @Nullable ModMetadata metadataOf(String modId) { return INSTANCE.getMetadata(modId); }
+
+    public static ModMetadata metadataOrThrow(String modId) {
+        var metadata = INSTANCE.getMetadata(modId);
+        if (metadata != null) return metadata;
+        throw new IllegalArgumentException("Unable to fetch metadata for mod with id:" + modId);
+    }
 }

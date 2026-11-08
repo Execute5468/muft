@@ -1,6 +1,7 @@
 package net.adequoir.muft.api.client.gui;
 
 import net.adequoir.muft.api.client.configs.ConfigHelper;
+import net.adequoir.muft.api.client.configs.ConfigLayout;
 import net.adequoir.muft.api.client.configs.TestConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -29,17 +30,17 @@ public final class AutoConfigScreen extends Screen {
     private static final int DONE_BUTTON_X_OFFSET = (MENU_WIDTH - DONE_BUTTON_WIDTH) / 2;
 
     private final @Nullable Screen parent;
-    private final Class<?> clazz;
+    private final ConfigLayout layout;
     private int xOffset;
 
     public AutoConfigScreen(@Nullable Screen parent) {
-        this(parent, TestConfig.class);
+        this(parent, TestConfig.LAYOUT);
     }
 
-    public AutoConfigScreen(@Nullable Screen parent, Class<?> clazz) {
+    public AutoConfigScreen(@Nullable Screen parent, ConfigLayout layout) {
         super(OPTIONS);
         this.parent = parent;
-        this.clazz = clazz;
+        this.layout = layout;
     }
 
     protected void init() {
@@ -55,12 +56,12 @@ public final class AutoConfigScreen extends Screen {
         int bodyHeight = height - FOOTER_Y_SPACE - HEADER_Y_SPACE;
 
         int maxConfigCount = bodyHeight / ConfigWidget.HEIGHT;
-        var options = ConfigHelper.getOptions(clazz);
+        var options = layout.options();
         int configCount = Math.min(options.size(), maxConfigCount);
 
         var y = HEADER_Y_SPACE;
         for (int i = 0; i < configCount; i++) {
-            var widget = options.get(i).createWidget(xOffset, y);
+            var widget = options.get(i).createWidget(layout.accentColor(), xOffset, y);
             addRenderableWidget(widget);
             y += ConfigWidget.HEIGHT;
         }

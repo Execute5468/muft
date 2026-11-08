@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ConfigHelper {
+    private static final Class<?> OPTIONS_CLASS = ConfigOption.class;
 
     public static List<ConfigOption> getOptions(Class<?> config) {
         var managers = new ArrayList<ConfigOption>();
@@ -20,7 +21,8 @@ public final class ConfigHelper {
                     && Modifier.isStatic(modifiers)
                     && Modifier.isFinal(modifiers);
             if (!isConstant) continue;
-            var option = (ConfigOption) getField(field);
+            if (!OPTIONS_CLASS.isAssignableFrom(field.getType())) continue;
+            ConfigOption option = getField(field);
             managers.add(option);
         }
         return managers;

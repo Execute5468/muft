@@ -20,7 +20,7 @@ public abstract class ConfigOption {
     public final String name() { return id.getPath(); }
     public final Component title() { return title; }
 
-    public abstract ConfigWidget createWidget(int x, int y);
+    public abstract ConfigWidget createWidget(int accentColor, int x, int y);
 
     protected abstract void save(JsonObject save);
     protected abstract void load(JsonObject save);

@@ -35,7 +35,7 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
         tooltipFunc = tooltipOf(id, valueBased);
     }
 
-    public @Override ConfigWidget createWidget(int x, int y) {
+    public @Override ConfigWidget createWidget(int accentColor, int x, int y) {
         return new ConfigWidget(x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(selected); }
             protected @Override void onPress() {
