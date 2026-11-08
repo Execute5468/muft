@@ -1,6 +1,10 @@
 package net.adequoir.muft.util;
 
+import net.minecraft.client.Minecraft;
+
 public final class StringUtil {
+    private static final int TRAIL_TEXT_WIDTH = Minecraft.getInstance().font.width("...");
+
     public static String lowercaseFirst(String string) {
         if (string.isBlank()) return string;
         if (string.length() == 1) return Character.toString(string.charAt(0));
@@ -35,6 +39,14 @@ public final class StringUtil {
             i++; j++;
         }
         return true;
+    }
+
+    public static String truncateAndTrail(String string, int maxWidth) {
+        var textRenderer = Minecraft.getInstance().font;
+
+        if (textRenderer.width(string) < maxWidth) return string;
+        int maxTruncatedWidth = maxWidth - TRAIL_TEXT_WIDTH;
+        return textRenderer.plainSubstrByWidth(string, maxTruncatedWidth) + "...";
     }
 
     private StringUtil() {}
