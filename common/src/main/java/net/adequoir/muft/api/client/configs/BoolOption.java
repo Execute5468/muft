@@ -1,14 +1,11 @@
 package net.adequoir.muft.api.client.configs;
 
 import com.google.gson.JsonObject;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.adequoir.muft.Muft;
-import net.adequoir.muft.api.client.gui.ConfigWidget;
+import net.adequoir.muft.api.client.gui.ConfigButton;
 import net.adequoir.muft.api.client.util.RenderColor;
-import net.adequoir.muft.client.util.RenderHelper;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.CommonColors;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
@@ -24,8 +21,8 @@ public final class BoolOption extends ConfigOption {
     private final boolean defaultValue;
     private boolean value;
 
-    public @Override ConfigWidget create(RenderColor color, int x, int y) {
-        return new ConfigWidget(color, x, y) {
+    public @Override ConfigButton create(RenderColor color, int x, int y) {
+        return new ConfigButton(color, x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(value); }
             protected @Override void onPress() { value = !value; }
 

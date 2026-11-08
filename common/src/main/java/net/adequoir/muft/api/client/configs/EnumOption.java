@@ -2,7 +2,7 @@ package net.adequoir.muft.api.client.configs;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import net.adequoir.muft.api.client.gui.ConfigWidget;
+import net.adequoir.muft.api.client.gui.ConfigButton;
 import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.CommonComponents;
@@ -36,8 +36,8 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
         tooltipFunc = tooltipOf(id, valueBased);
     }
 
-    public @Override ConfigWidget create(RenderColor color, int x, int y) {
-        return new ConfigWidget(color, x, y) {
+    public @Override ConfigButton create(RenderColor color, int x, int y) {
+        return new ConfigButton(color, x, y) {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(selected); }
             protected @Override void onPress() {
                 int nextOrd = (selected.ordinal() + 1) % values.size();
@@ -47,15 +47,15 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
 
             protected @Override void render(GuiGraphics context, int minX, int minY, int maxX, int maxY) {
                 int height = maxY - minY;
-                int textMargin = (height - TEXT_RENDERER.lineHeight + 1) >> 1;
+                int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
 
                 int renderX = minX + MARGIN;
                 int renderY = minY + textMargin;
 
-                int valueX = maxX - MARGIN - TEXT_RENDERER.width(selectedName);
+                int valueX = maxX - MARGIN - textRenderer().width(selectedName);
 
-                context.drawString(TEXT_RENDERER, title, renderX, renderY, CommonColors.WHITE);
-                context.drawString(TEXT_RENDERER, selectedName, valueX, renderY, CommonColors.WHITE);
+                context.drawString(textRenderer(), title(), renderX, renderY, CommonColors.WHITE);
+                context.drawString(textRenderer(), selectedName, valueX, renderY, CommonColors.WHITE);
             }
         };
     }

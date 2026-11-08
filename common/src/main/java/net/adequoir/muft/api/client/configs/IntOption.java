@@ -3,7 +3,7 @@ package net.adequoir.muft.api.client.configs;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import net.adequoir.muft.api.client.gui.ConfigSlider;
-import net.adequoir.muft.api.client.gui.ConfigWidget;
+import net.adequoir.muft.api.client.gui.ConfigButton;
 import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.CommonComponents;
@@ -43,7 +43,7 @@ public class IntOption extends ConfigOption {
 
     private void applySelectedName() { selectedName = Component.translatable(selectedNameTemplate, value); }
 
-    public @Override ConfigWidget create(RenderColor color, int x, int y) {
+    public @Override ConfigButton create(RenderColor color, int x, int y) {
         return new ConfigSlider(color, x, y) {
             {
                 double sliderStep = (double) (value - minValue) / (maxValue - minValue);
@@ -60,12 +60,12 @@ public class IntOption extends ConfigOption {
             protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(value); }
 
             protected @Override void renderValue(GuiGraphics context, int minY, int maxX, int height) {
-                int textMargin = (height - TEXT_RENDERER.lineHeight + 1) >> 1;
+                int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
 
-                int valueX = maxX - TEXT_RENDERER.width(selectedName);
+                int valueX = maxX - textRenderer().width(selectedName);
                 int valueY = minY + textMargin;
 
-                context.drawString(TEXT_RENDERER, selectedName, valueX, valueY, CommonColors.WHITE);
+                context.drawString(textRenderer(), selectedName, valueX, valueY, CommonColors.WHITE);
             }
         };
     }

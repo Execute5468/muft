@@ -9,17 +9,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public abstract sealed class TooltipFunc<T> {
-    private static final Font TEXT_RENDERER = Minecraft.getInstance().font;
     private static final int MAX_WIDTH = 200;
     public abstract List<FormattedCharSequence> get(T value);
 
     public static final class Constant<T> extends TooltipFunc<T> {
-        final List<FormattedCharSequence> tooltip;
-        public Constant(String translationKey) {
-            var text = Component.translatable(translationKey);
-            this.tooltip = TEXT_RENDERER.split(text, MAX_WIDTH);
+        final Component text;
+        @Nullable List<FormattedCharSequence> tooltip;
+        public Constant(String translationKey) { text = Component.translatable(translationKey); }
+
+        public List<FormattedCharSequence> get(T value) { return tooltip != null ? tooltip : computeTooltip(); }
+
+        private List<FormattedCharSequence> computeTooltip() {
+            tooltip = textRenderer().split(text, MAX_WIDTH);
+            return tooltip;
         }
-        public List<FormattedCharSequence> get(T value) { return tooltip; }
     }
 
     public static final class Value<T> extends TooltipFunc<T> {
@@ -39,7 +42,9 @@ public abstract sealed class TooltipFunc<T> {
 
         private void updateTooltip() {
             var text = Component.translatable(translationKey + "." + String.valueOf(prev).toLowerCase());
-            tooltip = TEXT_RENDERER.split(text, MAX_WIDTH);
+            tooltip = textRenderer().split(text, MAX_WIDTH);
         }
     }
+
+    private static Font textRenderer() { return Minecraft.getInstance().font; }
 }

@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 
-public abstract class ConfigSlider extends ConfigWidget {
+public abstract class ConfigSlider extends ConfigButton {
     private static final int SLIDER_WIDTH = 90;
     private static final int SLIDER_HEIGHT = 2;
     private static final int SLIDER_HANDLE_WIDTH = 4;
@@ -29,11 +29,11 @@ public abstract class ConfigSlider extends ConfigWidget {
         if (isHovered || isDraggingSlider) {
             renderSliderAndValue(context, minY, maxX, height);
         } else {
-            int textMargin = (height - TEXT_RENDERER.lineHeight + 1) >> 1;
+            int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
             int titleX = minX + MARGIN;
             int titleY = minY + textMargin;
 
-            context.drawString(TEXT_RENDERER, getTitle(), titleX, titleY, CommonColors.WHITE);
+            context.drawString(textRenderer(), getTitle(), titleX, titleY, CommonColors.WHITE);
             renderValue(context, minY, maxX - MARGIN, height);
         }
     }
@@ -63,7 +63,7 @@ public abstract class ConfigSlider extends ConfigWidget {
     protected abstract void renderValue(GuiGraphics context, int minY, int maxX, int height);
     protected abstract Component getTitle();
     public @Override void onClick(double mouseX, double mouseY) {
-        if (isInSliderSpace(mouseX)) setValueFromMouse(mouseX);
+        if ((isHovered || isInUse()) && isInSliderSpace(mouseX)) setValueFromMouse(mouseX);
     }
 
     protected @Override void onDrag(double mouseX, double mouseY, double dragX, double dragY) {

@@ -4,8 +4,8 @@ import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
@@ -13,17 +13,16 @@ import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
 
-public abstract class ConfigWidget extends AbstractWidget {
+public abstract class ConfigButton extends ConfigElement {
     static final int WIDTH = AutoConfigScreen.MENU_WIDTH;
     static final int HEIGHT = 18;
-    protected static final Font TEXT_RENDERER = Minecraft.getInstance().font;
     protected static final int MARGIN = 6;
     static final int BG_COLOR = 0x3F000000;
     static final int HOVERED_COLOR = 0x3FFFFFFF;
 
     protected final RenderColor color;
 
-    public ConfigWidget(RenderColor color, int x, int y) {
+    public ConfigButton(RenderColor color, int x, int y) {
         super(x, y, WIDTH, HEIGHT, CommonComponents.EMPTY);
         this.color = color;
     }
@@ -34,14 +33,16 @@ public abstract class ConfigWidget extends AbstractWidget {
 
     protected void renderTitle(GuiGraphics context, Component title, int minX, int minY, int maxY) {
         int height = maxY - minY;
-        int textMargin = (height - TEXT_RENDERER.lineHeight + 1) >> 1;
+        int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
 
         int renderX = minX + MARGIN;
         int renderY = minY + textMargin;
-        context.drawString(TEXT_RENDERER, title, renderX, renderY, CommonColors.WHITE);
+        context.drawString(textRenderer(), title, renderX, renderY, CommonColors.WHITE);
     }
 
-    public @Override void onClick(double mouseX, double mouseY) { onPress(); }
+    public @Override void onClick(double mouseX, double mouseY) { if (isHovered || isInUse()) onPress(); }
+
+    public @Override void playDownSound(SoundManager handler) { if (isHovered || isInUse()) super.playDownSound(handler); }
 
     protected @Override void renderWidget(GuiGraphics context, int mouseX, int mouseY, float partialTick) {
         boolean inUse = isHovered || isInUse();
@@ -54,11 +55,17 @@ public abstract class ConfigWidget extends AbstractWidget {
 
         context.fill(minX, minY, maxX, maxY, color);
         render(context, minX, minY, maxX, maxY);
+    }
 
-        if (inUse) {
-            context.fill(minX, minY, minX + 2, maxY, this.color.value());
-            context.renderTooltip(TEXT_RENDERER, getTooltipData(), mouseX, mouseY);
-        }
+
+    public @Override void drawTooltip(GuiGraphics context, int mouseX, int mouseY) {
+        if (!isHovered && !isInUse()) return;
+        int minX = getX();
+        int minY = getY();
+        int maxY = minY + height;
+
+        context.fill(minX, minY, minX + 2, maxY, this.color.value());
+        context.renderTooltip(textRenderer(), getTooltipData(), mouseX, mouseY);
     }
 
     protected boolean isInUse() { return false; }
