@@ -6,11 +6,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public final class AutoConfigScreen extends Screen {
     private static final Component OPTIONS = Component.literal("Options");
@@ -32,6 +35,7 @@ public final class AutoConfigScreen extends Screen {
 
     private final @Nullable Screen parent;
     private final ConfigLayout layout;
+    private final List<AbstractWidget> options;
     private int xOffset;
 
     public AutoConfigScreen(@Nullable Screen parent) {
@@ -42,28 +46,28 @@ public final class AutoConfigScreen extends Screen {
         super(OPTIONS);
         this.parent = parent;
         this.layout = layout;
+        this.options = layout.options()
+                             .stream()
+                             .map(factory -> factory.create(layout.color(), 0, 0))
+                             .toList();
     }
 
     protected void init() {
         xOffset = (width - MENU_WIDTH) >>> 1;
 
         initOptions();
-
         int footerYOffset = height - FOOTER_Y_SPACE + MARGIN;
         addRenderableWidget(new DoneButton(xOffset + DONE_BUTTON_X_OFFSET, footerYOffset));
     }
 
     private void initOptions() {
-        int bodyHeight = height - FOOTER_Y_SPACE - HEADER_Y_SPACE;
-
-        int maxConfigCount = bodyHeight / ConfigWidget.HEIGHT;
-        var options = layout.options();
-        int configCount = Math.min(options.size(), maxConfigCount);
-
         var y = HEADER_Y_SPACE;
-        for (int i = 0; i < configCount; i++) {
-            var widget = options.get(i).create(layout.color(), xOffset, y);
+        for (int i = 0; i < options.size();i++) {
+            var widget = options.get(i);
+            widget.setX(xOffset);
+            widget.setY(y);
             addRenderableWidget(widget);
+
             y += widget.getHeight();
         }
     }
