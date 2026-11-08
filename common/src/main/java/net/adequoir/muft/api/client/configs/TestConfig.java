@@ -4,6 +4,8 @@ import net.adequoir.muft.Muft;
 import net.adequoir.muft.client.sound.PocketJukeboxManager;
 
 public interface TestConfig {
+
+
     BoolOption FIRST = ofBool("i_had_strings", true);
     BoolOption SECOND = ofBool("but_now_im_free", false);
     BoolOption THIRD = ofBool("there_are_no_strings_on_me", false);

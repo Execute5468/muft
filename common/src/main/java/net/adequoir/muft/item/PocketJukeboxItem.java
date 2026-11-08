@@ -1,6 +1,6 @@
 package net.adequoir.muft.item;
 
-import net.adequoir.muft.api.LoaderUtil;
+import net.adequoir.muft.api.loader.LoaderUtil;
 import net.adequoir.muft.api.Platform;
 import net.adequoir.muft.client.sound.PocketJukeboxManager;
 import net.adequoir.muft.component.PocketJukeboxComponent;
