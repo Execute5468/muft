@@ -1,6 +1,5 @@
 package net.adequoir.muft.api.client.gui;
 
-import net.adequoir.muft.api.client.configs.ConfigHelper;
 import net.adequoir.muft.api.client.configs.ConfigLayout;
 import net.adequoir.muft.api.client.configs.TestConfig;
 import net.minecraft.client.Minecraft;
@@ -25,6 +24,8 @@ public final class AutoConfigScreen extends Screen {
     private static final int HEADER_Y_SPACE = HEADER_HEIGHT + MARGIN * 2;
     private static final int FOOTER_HEIGHT = 20;
     private static final int FOOTER_Y_SPACE = FOOTER_HEIGHT + MARGIN * 2;
+
+    private static final int ICON_LENGTH = HEADER_HEIGHT;
 
     private static final int DONE_BUTTON_WIDTH = 150;
     private static final int DONE_BUTTON_X_OFFSET = (MENU_WIDTH - DONE_BUTTON_WIDTH) / 2;
@@ -78,11 +79,25 @@ public final class AutoConfigScreen extends Screen {
         var minY = MARGIN;
         var maxY = minY + HEADER_HEIGHT;
 
-        var textX = minX + (MENU_WIDTH / 2);
-        var textY = minY + ((HEADER_HEIGHT + 1 - TEXT_RENDERER.lineHeight) / 2);
-
         ctx.fill(minX, minY, maxX, maxY, BG_COLOR);
-        ctx.drawCenteredString(TEXT_RENDERER, OPTIONS, textX, textY, CommonColors.WHITE);
+
+        int renderX = minX;
+        var icon = layout.icon();
+
+        if (icon != null) {
+            ctx.blitSprite(icon, minX, minY, ICON_LENGTH, ICON_LENGTH);
+            renderX += ICON_LENGTH + MARGIN;
+        } else renderX += MARGIN;
+
+        int lineHeight = TEXT_RENDERER.lineHeight;
+        int lineSpace = HEADER_HEIGHT - (lineHeight << 1);
+        int lineSpacing = lineSpace / 3;
+        int midLineSpacing = (lineSpace + 2) / 3;
+
+        int renderY = minY + lineSpacing;
+
+        ctx.drawString(TEXT_RENDERER, layout.metadata().name(), renderX, renderY, layout.accentColor());
+        ctx.drawString(TEXT_RENDERER, layout.metadata().version(), renderX, renderY + lineHeight + midLineSpacing, layout.accentColor());
     }
 
     public @Override void onClose() { if (minecraft != null) minecraft.setScreen(parent); }

@@ -4,7 +4,7 @@ import net.adequoir.muft.Muft;
 import net.adequoir.muft.client.sound.PocketJukeboxManager;
 
 public interface TestConfig {
-    ConfigLayout LAYOUT = new ConfigLayout(Muft.MOD_ID, 0xFFF1790F);
+    ConfigLayout LAYOUT = new ConfigLayout(Muft.MOD_ID, 0xFF07CCA8, true);
 
     BoolOption FIRST = ofBool("i_had_strings", true);
     BoolOption SECOND = ofBool("but_now_im_free", false);

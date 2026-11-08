@@ -1,5 +1,6 @@
 package net.adequoir.muft;
 
+import net.adequoir.muft.api.client.gui.AutoConfigScreen;
 import net.adequoir.muft.client.config.MuftConfigManager;
 import net.adequoir.muft.client.gui.screen.ConfigScreen;
 import net.adequoir.muft.client.registry.MuftScreens;
@@ -18,6 +19,6 @@ public class MusicalFeatureClient {
     static void onClientInit(FMLClientSetupEvent modBus) {
         MuftConfigManager.init();
         MuftScreens.init();
-        MusicalFeature.container.registerExtensionPoint(IConfigScreenFactory.class, (minecraft, parent) -> new ConfigScreen(parent));
+        MusicalFeature.container.registerExtensionPoint(IConfigScreenFactory.class, (minecraft, parent) -> new AutoConfigScreen(parent));
     }
 }

@@ -3,6 +3,7 @@ package net.adequoir.muft.api.client.configs;
 import net.adequoir.muft.Muft;
 import net.adequoir.muft.api.loader.LoaderUtil;
 import net.adequoir.muft.api.loader.ModMetadata;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
@@ -18,7 +19,7 @@ public final class ConfigLayout {
     private final ModMetadata metadata;
     private final Class<?> clazz;
     private final int accentColor;
-    private final boolean hasIcon;
+    private final @Nullable ResourceLocation icon;
     private @Nullable List<ConfigOption> options;
 
     public ConfigLayout(String modId) {
@@ -27,23 +28,23 @@ public final class ConfigLayout {
     public ConfigLayout(String modId, int accentColor) {
         this(STACK_WALKER.getCallerClass(), modId, accentColor, false);
     }
-    public ConfigLayout(String modId, boolean hasIcon) {
-        this(STACK_WALKER.getCallerClass(), modId, DEFAULT_ACCENT_COLOR, hasIcon);
+    public ConfigLayout(String modId, boolean icon) {
+        this(STACK_WALKER.getCallerClass(), modId, DEFAULT_ACCENT_COLOR, icon);
     }
-    public ConfigLayout(String modId, int accentColor, boolean hasIcon) {
-        this(STACK_WALKER.getCallerClass(), modId, accentColor, hasIcon);
+    public ConfigLayout(String modId, int accentColor, boolean icon) {
+        this(STACK_WALKER.getCallerClass(), modId, accentColor, icon);
     }
 
     private ConfigLayout(Class<?> callerClass, String modId, int accentColor, boolean hasIcon) {
         this.metadata = LoaderUtil.metadataOrThrow(modId);
         this.clazz = callerClass;
         this.accentColor = accentColor;
-        this.hasIcon = hasIcon;
+        this.icon = hasIcon ? ResourceLocation.fromNamespaceAndPath(modId, "config/icon") : null;
     }
 
     public ModMetadata metadata() { return this.metadata; }
     public int accentColor() { return this.accentColor; }
-    public boolean hasIcon() { return this.hasIcon; }
+    public @Nullable ResourceLocation icon() { return this.icon; }
     public List<ConfigOption> options() { return getOrCreateOptions(); }
 
     private List<ConfigOption> getOrCreateOptions() {
