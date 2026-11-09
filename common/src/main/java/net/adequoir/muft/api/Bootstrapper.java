@@ -2,6 +2,7 @@ package net.adequoir.muft.api;
 
 import net.adequoir.muft.Muft;
 import net.adequoir.muft.api.item.CreativeMenuEntries;
+import net.adequoir.muft.api.loader.LoaderUtil;
 import net.adequoir.muft.api.network.PayloadRegistrar;
 import net.adequoir.muft.api.network.ServerNetworkHelper;
 import net.adequoir.muft.api.registry.RegistrarFactory;

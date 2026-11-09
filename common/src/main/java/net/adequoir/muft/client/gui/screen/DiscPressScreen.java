@@ -226,21 +226,6 @@ public class DiscPressScreen extends AbstractContainerScreen<DiscPressScreenHand
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private static Tuple<String, String> stripTitle(String description) {
-        int delimIndex = description.indexOf('-');
-        if (delimIndex < 0) return new Tuple<>("", description);
-
-        var i = delimIndex + 1;
-        while (i < description.length() && Character.isWhitespace(description.charAt(i))) i++;
-
-        var j = delimIndex - 1;
-        while (j > 0 && Character.isWhitespace(description.charAt(j))) j--;
-
-        return i >= description.length()
-                ? new Tuple<>("", description)
-                : new Tuple<>(description.substring(0, j + 1), description.substring(i));
-    }
-
     private static boolean canScroll(int listSize) { return listSize > TRACK_BUFFER_SIZE; }
 
     private class SortButtonState implements Button.OnPress {
@@ -546,13 +531,7 @@ public class DiscPressScreen extends AbstractContainerScreen<DiscPressScreenHand
             tooltips[id] = tooltip;
         }
 
-        private static Component entryTextOf(String string) {
-            var textRenderer = Minecraft.getInstance().font;
-
-            if (textRenderer.width(string) < MAX_TEXT_WIDTH) return Component.literal(string);
-            var truncatedString = textRenderer.plainSubstrByWidth(string, MAX_TRUNCATED_WIDTH) + "...";
-            return Component.literal(truncatedString);
-        }
+        private static Component entryTextOf(String string) { return Component.literal(StringUtil.truncateAndTrail(string, MAX_TEXT_WIDTH)); }
     }
 
     private enum SortType {
