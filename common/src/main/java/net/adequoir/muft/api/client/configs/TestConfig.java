@@ -13,30 +13,30 @@ public interface TestConfig {
     @Category("pocket_jukebox")
     EnumOption<PocketJukeboxManager.SongOrder> ORDER = ofEnum("song_order", PocketJukeboxManager.SongOrder.RANDOM, true);
 
-    IntOption COOL_SLIDER = ofInt("cool_slider", 5, 0, 10, false);
-//
-//    BoolOption A = test();
-//    BoolOption B = test();
-//    BoolOption C = test();
-//    BoolOption D = test();
-//    BoolOption E = test();
-//    BoolOption F = test();
-//    BoolOption G = test();
-//    BoolOption H = test();
-//    BoolOption I = test();
-//    BoolOption J = test();
-//    BoolOption K = test();
-//    BoolOption L = test();
-//    BoolOption M = test();
-//    BoolOption N = test();
-//    BoolOption O = test();
-//    BoolOption P = test();
-//    BoolOption Q = test();
-//    BoolOption R = test();
-//    BoolOption S = test();
-//    BoolOption T = test();
-//    BoolOption U = test();
-//    BoolOption V = test();
+    IntOption COOL_SLIDER = ofInt("cool_slider", 5, 0, 10);
+
+    BoolOption A = test();
+    BoolOption B = test();
+    BoolOption C = test();
+    BoolOption D = test();
+    BoolOption E = test();
+    BoolOption F = test();
+    BoolOption G = test();
+    BoolOption H = test();
+    BoolOption I = test();
+    BoolOption J = test();
+    BoolOption K = test();
+    BoolOption L = test();
+    BoolOption M = test();
+    BoolOption N = test();
+    BoolOption O = test();
+    BoolOption P = test();
+    BoolOption Q = test();
+    BoolOption R = test();
+    BoolOption S = test();
+    BoolOption T = test();
+    BoolOption U = test();
+    BoolOption V = test();
 
     private static BoolOption ofBool(String name, boolean defaultValue) {
         return new BoolOption(Muft.id(name), defaultValue);
@@ -46,8 +46,8 @@ public interface TestConfig {
         return new EnumOption<>(Muft.id(name), defaultValue, valueBased);
     }
 
-    private static IntOption ofInt(String name, int defaultValue, int minValue, int maxValue, boolean valueBased) {
-        return new IntOption(Muft.id(name), defaultValue, minValue, maxValue, valueBased);
+    private static IntOption ofInt(String name, int defaultValue, int minValue, int maxValue) {
+        return new IntOption(Muft.id(name), defaultValue, minValue, maxValue);
     }
 
     private static BoolOption test() {

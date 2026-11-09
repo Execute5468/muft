@@ -17,9 +17,13 @@ public abstract class ConfigSlider extends ConfigButton {
     private static final int SLIDER_SPACE = SLIDER_WIDTH + MARGIN * 2;
 
     protected double sliderValue;
+    final int steps;
     boolean isDraggingSlider;
 
-    public ConfigSlider(RenderColor color, int x, int y) { super(color, x, y); }
+    public ConfigSlider(RenderColor color, int x, int y, int steps) {
+        super(color, x, y);
+        this.steps = steps;
+    }
 
     protected final @Override void onPress() {}
 
@@ -47,7 +51,8 @@ public abstract class ConfigSlider extends ConfigButton {
 
         context.fill(sliderMinX, sliderMinY, sliderMaxX, sliderMaxY, color.value());
 
-        int sliderHandleX = sliderMinX + (int) (sliderValue * (double) (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH));
+        int step = (int) (steps * sliderValue);
+        int sliderHandleX = sliderMinX + (step * (SLIDER_WIDTH - SLIDER_HANDLE_WIDTH) / steps);
         int sliderHandleY = minY + ((height - SLIDER_HANDLE_HEIGHT + 1) >> 1);
 
         context.fill(

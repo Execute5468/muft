@@ -8,12 +8,14 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
 
 public abstract class ConfigButton extends ConfigElement {
+    protected static final int MAX_TEXT_WIDTH = 200;
     static final int WIDTH = AutoConfigScreen.MENU_WIDTH;
     static final int HEIGHT = 18;
     protected static final int MARGIN = 6;
@@ -57,7 +59,6 @@ public abstract class ConfigButton extends ConfigElement {
         render(context, minX, minY, maxX, maxY);
     }
 
-
     public @Override void drawTooltip(GuiGraphics context, int mouseX, int mouseY) {
         if (!isHovered && !isInUse()) return;
         int minX = getX();
@@ -66,6 +67,16 @@ public abstract class ConfigButton extends ConfigElement {
 
         context.fill(minX, minY, minX + 2, maxY, this.color.value());
         context.renderTooltip(textRenderer(), getTooltipData(), mouseX, mouseY);
+    }
+
+    protected abstract String valueString();
+
+    protected List<FormattedCharSequence> computeTooltip(ResourceLocation id, boolean valueBased) {
+        var baseTranslationKey = id.toLanguageKey("options", "tooltip");
+        var text = !valueBased
+                ? Component.translatable(baseTranslationKey)
+                : Component.translatable(baseTranslationKey + "." + valueString());
+        return textRenderer().split(text, MAX_TEXT_WIDTH);
     }
 
     protected boolean isInUse() { return false; }

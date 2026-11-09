@@ -17,13 +17,8 @@ import java.util.List;
 public final class EnumOption<E extends Enum<E>> extends ConfigOption {
     private final List<E> values;
     private final E defaultValue;
-    private final TooltipFunc<E> tooltipFunc;
+    private final boolean valueBased;
     private E selected;
-    private Component selectedName = CommonComponents.EMPTY;
-
-    private void applySelectedName() {
-        selectedName = Component.translatable(id.toLanguageKey("options", selected.name().toLowerCase()));
-    }
 
     public EnumOption(ResourceLocation id, E defaultValue) { this(id, defaultValue, false); }
     public EnumOption(ResourceLocation id, E defaultValue, boolean valueBased) {
@@ -32,46 +27,62 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
         this.values = Arrays.asList(clazz.getEnumConstants());
         this.defaultValue = defaultValue;
         this.selected = defaultValue;
-        applySelectedName();
-        tooltipFunc = tooltipOf(id, valueBased);
+        this.valueBased = valueBased;
     }
 
-    public @Override ConfigButton create(RenderColor color, int x, int y) {
-        return new ConfigButton(color, x, y) {
-            protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(selected); }
-            protected @Override void onPress() {
-                int nextOrd = (selected.ordinal() + 1) % values.size();
-                selected = values.get(nextOrd);
-                applySelectedName();
-            }
-
-            protected @Override void render(GuiGraphics context, int minX, int minY, int maxX, int maxY) {
-                int height = maxY - minY;
-                int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
-
-                int renderX = minX + MARGIN;
-                int renderY = minY + textMargin;
-
-                int valueX = maxX - MARGIN - textRenderer().width(selectedName);
-
-                context.drawString(textRenderer(), title(), renderX, renderY, CommonColors.WHITE);
-                context.drawString(textRenderer(), selectedName, valueX, renderY, CommonColors.WHITE);
-            }
-        };
-    }
+    public @Override ConfigButton create(RenderColor color, int x, int y) { return new Button(color, x, y); }
 
     public E value() { return selected; }
 
     protected @Override void save(JsonObject save) { save.addProperty(name(), selected.ordinal()); }
     protected @Override void load(JsonObject save) {
         var element = save.get(name());
-        if (!(element instanceof JsonPrimitive primitive) || !primitive.isNumber()) {
-            selected = defaultValue;
-            applySelectedName();
-            return;
-        }
+        if (!(element instanceof JsonPrimitive primitive) || !primitive.isNumber()) { selected = defaultValue; return; }
         var index = primitive.getAsInt();
         selected = index < 0 || index > values.size() ? defaultValue : values.get(index);
-        applySelectedName();
+    }
+
+    private class Button extends ConfigButton {
+        final Component title = computeTitle();
+        Component nameText;
+        List<FormattedCharSequence> tooltip = computeTooltip(id, valueBased);
+        E prev = selected;
+
+        public Button(RenderColor color, int x, int y) {
+            super(color, x, y);
+            nameText = computeNameText();
+        }
+
+        protected @Override String valueString() { return selected.toString().toLowerCase(); }
+
+        protected @Override List<FormattedCharSequence> getTooltipData() { return tooltip; }
+        protected @Override void onPress() {
+            int nextOrd = (selected.ordinal() + 1) % values.size();
+            selected = values.get(nextOrd);
+        }
+
+        private void update() {
+            if (prev == selected) return;
+            nameText = computeNameText();
+            if (valueBased) tooltip = computeTooltip(id, true);
+            prev = selected;
+        }
+
+        private Component computeNameText() { return Component.translatable(id.toLanguageKey("options", selected.name().toLowerCase())); }
+
+        protected @Override void render(GuiGraphics context, int minX, int minY, int maxX, int maxY) {
+            update();
+
+            int height = maxY - minY;
+            int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
+
+            int renderX = minX + MARGIN;
+            int renderY = minY + textMargin;
+
+            int valueX = maxX - MARGIN - textRenderer().width(nameText);
+
+            context.drawString(textRenderer(), title, renderX, renderY, CommonColors.WHITE);
+            context.drawString(textRenderer(), nameText, valueX, renderY, CommonColors.WHITE);
+        }
     }
 }

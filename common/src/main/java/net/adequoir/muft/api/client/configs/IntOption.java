@@ -16,23 +16,21 @@ import java.util.List;
 
 public class IntOption extends ConfigOption {
     final String selectedNameTemplate;
-    final TooltipFunc<Integer> tooltipFunc;
     final int maxValue;
     final int minValue;
     final int defaultValue;
     Integer value;
     private Component selectedName = CommonComponents.EMPTY;
 
-    protected IntOption(ResourceLocation id, int defaultValue, int minValue, int maxValue, boolean valueBased) {
+    public IntOption(ResourceLocation id, int defaultValue, int minValue, int maxValue) {
         super(id);
         if (minValue > maxValue) {
-            throw new IllegalArgumentException("minValue(" + minValue + ") cannot be than maxValue(" + maxValue + ")");
+            throw new IllegalArgumentException("minValue(" + minValue + ") > maxValue(" + maxValue + ")");
         }
         this.maxValue = maxValue;
         this.minValue = minValue;
         this.defaultValue = Math.clamp(defaultValue, minValue, maxValue);
         setValue(defaultValue);
-        this.tooltipFunc = tooltipOf(id, valueBased);
         selectedNameTemplate = id.toLanguageKey("options", "value");
     }
 
@@ -44,11 +42,19 @@ public class IntOption extends ConfigOption {
     private void applySelectedName() { selectedName = Component.translatable(selectedNameTemplate, value); }
 
     public @Override ConfigButton create(RenderColor color, int x, int y) {
-        return new ConfigSlider(color, x, y) {
+        return new ConfigSlider(color, x, y, maxValue - minValue) {
+            final Component title = computeTitle();
+            final List<FormattedCharSequence> tooltip;
+
             {
+                var text = Component.translatable(id.toLanguageKey("options", "tooltip"));
+                tooltip = textRenderer().split(text, MAX_TEXT_WIDTH);
+
                 double sliderStep = (double) (value - minValue) / (maxValue - minValue);
                 setSliderValue(sliderStep);
             }
+
+            protected @Override String valueString() { return String.valueOf(value); }
 
             protected @Override void applyValue() {
                 int delta = maxValue - minValue;
@@ -56,8 +62,8 @@ public class IntOption extends ConfigOption {
                 setValue(minValue + step);
             }
 
-            protected @Override Component getTitle() { return title(); }
-            protected @Override List<FormattedCharSequence> getTooltipData() { return tooltipFunc.get(value); }
+            protected @Override Component getTitle() { return title; }
+            protected @Override List<FormattedCharSequence> getTooltipData() { return tooltip; }
 
             protected @Override void renderValue(GuiGraphics context, int minY, int maxX, int height) {
                 int textMargin = (height - textRenderer().lineHeight + 1) >> 1;
