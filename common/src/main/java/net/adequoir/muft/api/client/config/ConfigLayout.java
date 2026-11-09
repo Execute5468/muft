@@ -1,4 +1,4 @@
-package net.adequoir.muft.api.client.configs;
+package net.adequoir.muft.api.client.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -34,6 +34,7 @@ public final class ConfigLayout {
     private final RenderColor color;
     private final @Nullable ResourceLocation icon;
     private final File file;
+    private final OptionsFactory factory;
     private @Nullable List<ConfigFactory> options;
 
     public ConfigLayout(String modId, String filename) {
@@ -56,12 +57,14 @@ public final class ConfigLayout {
         this.file = new File("config/" + filename + ".json");
         this.color = new RenderColor(color);
         this.icon = hasIcon ? ResourceLocation.fromNamespaceAndPath(modId, "config/icon") : null;
+        this.factory = new OptionsFactory(metadata.id());
     }
 
     public ModMetadata metadata() { return this.metadata; }
     public RenderColor color() { return this.color; }
     public @Nullable ResourceLocation icon() { return this.icon; }
     public List<ConfigFactory> options() { return getOrCreateOptions(); }
+    public OptionsFactory factory() { return this.factory; }
     
     public void load() {
         if (!file.exists()) {

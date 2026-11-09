@@ -2,7 +2,7 @@ package net.adequoir.muft.client.gui.tooltip;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.adequoir.muft.Muft;
-import net.adequoir.muft.client.config.MuftConfigManager;
+import net.adequoir.muft.client.config.MuftConfig;
 import net.adequoir.muft.client.sound.PocketJukeboxManager;
 import net.adequoir.muft.client.util.RenderHelper;
 import net.adequoir.muft.component.PocketJukeboxComponent;
@@ -98,7 +98,7 @@ public class PocketJukeboxTooltipComponent implements MuftTooltipComponent {
             drawItem(l, n, o, l, textRenderer, context);
         }
 
-        if (MuftConfigManager.config().renderSelectedDisc()) drawPlaying(context, i, j);
+        if (MuftConfig.HIGHLIGHT_SELECTED_DISC.value()) drawPlaying(context, i, j);
 
         drawSelectedItemTooltip(textRenderer, context, x, y, width);
         drawProgressBar(x + getXMargin(width), y + getRowsHeight() + Y_MARGIN, textRenderer, context);
@@ -194,7 +194,7 @@ public class PocketJukeboxTooltipComponent implements MuftTooltipComponent {
             var itemEntry = component.getSelected();
             Component text = itemEntry.name().copy().withStyle(itemEntry.rarity().color());
 
-            if (MuftConfigManager.config().betterJukeboxTooltip()) {
+            if (MuftConfig.BETTER_DISC_TOOLTIP.value()) {
                 var jukeboxSong = itemEntry.get(DataComponents.JUKEBOX_PLAYABLE);
                 if (jukeboxSong == null) {
                     tooltip = List.of(text);

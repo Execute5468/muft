@@ -1,4 +1,4 @@
-package net.adequoir.muft.api.client.configs;
+package net.adequoir.muft.api.client.config;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

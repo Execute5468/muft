@@ -3,7 +3,7 @@ package net.adequoir.muft.client.sound;
 import com.mojang.blaze3d.audio.Channel;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import net.adequoir.muft.client.config.MuftConfigManager;
+import net.adequoir.muft.client.config.MuftConfig;
 import net.adequoir.muft.client.render.WorldRenderUtil;
 import net.adequoir.muft.component.PocketJukeboxComponent;
 import net.adequoir.muft.item.PocketJukeboxItem;
@@ -187,7 +187,7 @@ public final class PocketJukeboxManager implements AmbientSoundHandler {
     }
 
     private int pickSong(PocketJukeboxComponent component, int lastSong) {
-        return MuftConfigManager.config().songOrder() == SongOrder.RANDOM
+        return MuftConfig.SONG_ORDER.value() == SongOrder.RANDOM
                 ? pickRandom(component, lastSong)
                 : pickSequential(component, lastSong);
     }

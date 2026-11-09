@@ -1,11 +1,10 @@
-package net.adequoir.muft.api.client.configs;
+package net.adequoir.muft.api.client.config;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import net.adequoir.muft.api.client.gui.ConfigButton;
 import net.adequoir.muft.api.client.util.RenderColor;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.CommonColors;
@@ -20,7 +19,6 @@ public final class EnumOption<E extends Enum<E>> extends ConfigOption {
     private final boolean valueBased;
     private E selected;
 
-    public EnumOption(ResourceLocation id, E defaultValue) { this(id, defaultValue, false); }
     public EnumOption(ResourceLocation id, E defaultValue, boolean valueBased) {
         super(id);
         var clazz = defaultValue.getDeclaringClass();

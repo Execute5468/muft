@@ -3,8 +3,6 @@ package net.adequoir.muft.api.client.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.adequoir.muft.Muft;
 import net.adequoir.muft.api.client.util.RenderColor;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.sounds.SoundManager;

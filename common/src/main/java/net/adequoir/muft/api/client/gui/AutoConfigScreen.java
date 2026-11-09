@@ -1,12 +1,10 @@
 package net.adequoir.muft.api.client.gui;
 
-import net.adequoir.muft.api.client.configs.ConfigLayout;
-import net.adequoir.muft.api.client.configs.TestConfig;
+import net.adequoir.muft.api.client.config.ConfigLayout;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -14,6 +12,7 @@ import net.minecraft.util.CommonColors;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Function;
 
 public final class AutoConfigScreen extends Screen {
     private static final Component OPTIONS = Component.literal("Options");
@@ -39,10 +38,6 @@ public final class AutoConfigScreen extends Screen {
     private int bodyMaxY;
     private int optionsMaxY;
 
-    public AutoConfigScreen(@Nullable Screen parent) {
-        this(parent, TestConfig.LAYOUT);
-    }
-
     public AutoConfigScreen(@Nullable Screen parent, ConfigLayout layout) {
         super(OPTIONS);
         this.parent = parent;
@@ -51,6 +46,10 @@ public final class AutoConfigScreen extends Screen {
                              .stream()
                              .map(factory -> factory.create(layout.color(), 0, 0))
                              .toList();
+    }
+
+    public static Function<@Nullable Screen, AutoConfigScreen> of(ConfigLayout layout) {
+        return parent -> new AutoConfigScreen(parent, layout);
     }
 
     protected void init() {

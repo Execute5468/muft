@@ -1,4 +1,4 @@
-package net.adequoir.muft.api.client.configs;
+package net.adequoir.muft.api.client.config;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
