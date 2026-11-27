@@ -35,7 +35,7 @@ public abstract class MxSource implements ISource {
     @Inject(method = "setVolume", at = @At("HEAD"), cancellable = true)
     private void onSetVolume(float volume, CallbackInfo ci) {
         soundState = SoundState.withCachedVolume(soundState, volume);
-        if (!SoundState.isMuted(soundState)) ci.cancel();
+        if (SoundState.isMuted(soundState)) ci.cancel();
     }
 
     public @Override boolean muft_isSoundPaused() { return SoundState.isSoundPaused(soundState); }
